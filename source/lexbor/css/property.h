@@ -406,6 +406,34 @@ typedef struct {
 }
 lxb_css_property_text_decoration_t;
 
+typedef struct {
+    lxb_css_break_before_type_t type;
+}
+lxb_css_property_break_before_t;
+
+typedef struct {
+    lxb_css_break_after_type_t type;
+}
+lxb_css_property_break_after_t;
+
+typedef struct {
+    lxb_css_break_inside_type_t type;
+}
+lxb_css_property_break_inside_t;
+
+typedef lxb_css_value_integer_type_t lxb_css_property_orphans_t;
+typedef lxb_css_value_integer_type_t lxb_css_property_widows_t;
+
+typedef struct {
+    lxb_css_box_decoration_break_type_t type;
+}
+lxb_css_property_box_decoration_break_t;
+
+typedef struct {
+    lxb_css_margin_break_type_t type;
+}
+lxb_css_property_margin_break_t;
+
 
 LXB_API const lxb_css_entry_data_t *
 lxb_css_property_by_name(const lxb_char_t *name, size_t length);
@@ -1745,6 +1773,97 @@ lxb_css_property_text_decoration_destroy(lxb_css_memory_t *memory,
 LXB_API lxb_status_t
 lxb_css_property_text_decoration_serialize(const void *style,
                                            lexbor_serialize_cb_f cb, void *ctx);
+
+/* Break-before. */
+
+LXB_API void *
+lxb_css_property_break_before_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_break_before_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_break_before_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx);
+
+/* Break-after. */
+
+LXB_API void *
+lxb_css_property_break_after_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_break_after_destroy(lxb_css_memory_t *memory,
+                                     void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_break_after_serialize(const void *style,
+                                       lexbor_serialize_cb_f cb, void *ctx);
+
+/* Break-inside. */
+
+LXB_API void *
+lxb_css_property_break_inside_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_break_inside_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_break_inside_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx);
+
+/* Orphans. */
+
+LXB_API void *
+lxb_css_property_orphans_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_orphans_destroy(lxb_css_memory_t *memory,
+                                 void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_orphans_serialize(const void *style,
+                                   lexbor_serialize_cb_f cb, void *ctx);
+
+/* Widows. */
+
+LXB_API void *
+lxb_css_property_widows_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_widows_destroy(lxb_css_memory_t *memory,
+                                void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_widows_serialize(const void *style,
+                                  lexbor_serialize_cb_f cb, void *ctx);
+
+/* Box-decoration-break. */
+
+LXB_API void *
+lxb_css_property_box_decoration_break_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_box_decoration_break_destroy(lxb_css_memory_t *memory,
+                                              void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_box_decoration_break_serialize(const void *style,
+                                                lexbor_serialize_cb_f cb, void *ctx);
+
+/* Margin-break. */
+
+LXB_API void *
+lxb_css_property_margin_break_create(lxb_css_memory_t *memory);
+
+LXB_API void *
+lxb_css_property_margin_break_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy);
+
+LXB_API lxb_status_t
+lxb_css_property_margin_break_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx);
 
 
 #ifdef __cplusplus

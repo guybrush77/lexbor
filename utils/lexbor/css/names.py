@@ -250,7 +250,48 @@ styles = {
     "text-decoration-line": {"values": ["none", "underline", "overline", "line-through", "blink"], "initial": "&(lxb_css_property_text_decoration_line_t) {.type = LXB_CSS_TEXT_DECORATION_LINE_NONE}"},
     "text-decoration-style": {"values": ["solid", "double", "dotted", "dashed", "wavy"], "initial": "&(lxb_css_property_text_decoration_style_t) {.type = LXB_CSS_TEXT_DECORATION_STYLE_SOLID}"},
     "text-decoration-color": {"values": [], "initial": "&(lxb_css_property_text_decoration_color_t) {.type = LXB_CSS_COLOR_CURRENTCOLOR}"},
-    "text-decoration": {"values": [], "initial": "&(lxb_css_property_text_decoration_t) {.line = {.type = LXB_CSS_TEXT_DECORATION_LINE_NONE}, .style = {.type = LXB_CSS_TEXT_DECORATION_STYLE_SOLID}, .color = {.type = LXB_CSS_COLOR_CURRENTCOLOR}}"}
+    "text-decoration": {"values": [], "initial": "&(lxb_css_property_text_decoration_t) {.line = {.type = LXB_CSS_TEXT_DECORATION_LINE_NONE}, .style = {.type = LXB_CSS_TEXT_DECORATION_STYLE_SOLID}, .color = {.type = LXB_CSS_COLOR_CURRENTCOLOR}}"},
+
+    # https://drafts.csswg.org/css-break-4/
+
+    "break-before": {
+        "values": ["auto", "avoid", "always", "all", "avoid-page", "page",
+                   "left", "right", "recto", "verso", "avoid-column", "column",
+                   "avoid-region", "region"],
+        "initial": "&(lxb_css_property_break_before_t) {.type = LXB_CSS_BREAK_BEFORE_AUTO}"
+    },
+
+    "break-after": {
+        "values": ["auto", "avoid", "always", "all", "avoid-page", "page",
+                   "left", "right", "recto", "verso", "avoid-column", "column",
+                   "avoid-region", "region"],
+        "initial": "&(lxb_css_property_break_after_t) {.type = LXB_CSS_BREAK_AFTER_AUTO}"
+    },
+
+    "break-inside": {
+        "values": ["auto", "avoid", "avoid-page", "avoid-column", "avoid-region"],
+        "initial": "&(lxb_css_property_break_inside_t) {.type = LXB_CSS_BREAK_INSIDE_AUTO}"
+    },
+
+    "orphans": {
+        "values": ["_integer"],
+        "initial": "&(lxb_css_property_orphans_t) {.type = LXB_CSS_ORPHANS__INTEGER, .integer = {.num = 2}}"
+    },
+
+    "widows": {
+        "values": ["_integer"],
+        "initial": "&(lxb_css_property_widows_t) {.type = LXB_CSS_WIDOWS__INTEGER, .integer = {.num = 2}}"
+    },
+
+    "box-decoration-break": {
+        "values": ["slice", "clone"],
+        "initial": "&(lxb_css_property_box_decoration_break_t) {.type = LXB_CSS_BOX_DECORATION_BREAK_SLICE}"
+    },
+
+    "margin-break": {
+        "values": ["auto", "keep", "discard"],
+        "initial": "&(lxb_css_property_margin_break_t) {.type = LXB_CSS_MARGIN_BREAK_AUTO}"
+    }
 }
 
 compiles = [

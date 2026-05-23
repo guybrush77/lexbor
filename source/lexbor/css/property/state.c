@@ -5341,3 +5341,278 @@ lsc:
 
     return lxb_css_parser_success(parser);
 }
+
+bool
+lxb_css_property_state_break_before(lxb_css_parser_t *parser,
+                                    const lxb_css_syntax_token_t *token, void *ctx)
+{
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        /* Global. */
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+        /* Local. */
+        case LXB_CSS_BREAK_BEFORE_AUTO:
+        case LXB_CSS_BREAK_BEFORE_AVOID:
+        case LXB_CSS_BREAK_BEFORE_ALWAYS:
+        case LXB_CSS_BREAK_BEFORE_ALL:
+        case LXB_CSS_BREAK_BEFORE_AVOID_PAGE:
+        case LXB_CSS_BREAK_BEFORE_PAGE:
+        case LXB_CSS_BREAK_BEFORE_LEFT:
+        case LXB_CSS_BREAK_BEFORE_RIGHT:
+        case LXB_CSS_BREAK_BEFORE_RECTO:
+        case LXB_CSS_BREAK_BEFORE_VERSO:
+        case LXB_CSS_BREAK_BEFORE_AVOID_COLUMN:
+        case LXB_CSS_BREAK_BEFORE_COLUMN:
+        case LXB_CSS_BREAK_BEFORE_AVOID_REGION:
+        case LXB_CSS_BREAK_BEFORE_REGION:
+            declar->u.break_before->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_break_after(lxb_css_parser_t *parser,
+                                   const lxb_css_syntax_token_t *token, void *ctx)
+{
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        /* Global. */
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+        /* Local. */
+        case LXB_CSS_BREAK_AFTER_AUTO:
+        case LXB_CSS_BREAK_AFTER_AVOID:
+        case LXB_CSS_BREAK_AFTER_ALWAYS:
+        case LXB_CSS_BREAK_AFTER_ALL:
+        case LXB_CSS_BREAK_AFTER_AVOID_PAGE:
+        case LXB_CSS_BREAK_AFTER_PAGE:
+        case LXB_CSS_BREAK_AFTER_LEFT:
+        case LXB_CSS_BREAK_AFTER_RIGHT:
+        case LXB_CSS_BREAK_AFTER_RECTO:
+        case LXB_CSS_BREAK_AFTER_VERSO:
+        case LXB_CSS_BREAK_AFTER_AVOID_COLUMN:
+        case LXB_CSS_BREAK_AFTER_COLUMN:
+        case LXB_CSS_BREAK_AFTER_AVOID_REGION:
+        case LXB_CSS_BREAK_AFTER_REGION:
+            declar->u.break_after->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_break_inside(lxb_css_parser_t *parser,
+                                    const lxb_css_syntax_token_t *token, void *ctx)
+{
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        /* Global. */
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+        /* Local. */
+        case LXB_CSS_BREAK_INSIDE_AUTO:
+        case LXB_CSS_BREAK_INSIDE_AVOID:
+        case LXB_CSS_BREAK_INSIDE_AVOID_PAGE:
+        case LXB_CSS_BREAK_INSIDE_AVOID_COLUMN:
+        case LXB_CSS_BREAK_INSIDE_AVOID_REGION:
+            declar->u.break_inside->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_orphans(lxb_css_parser_t *parser,
+                               const lxb_css_syntax_token_t *token, void *ctx)
+{
+    bool res;
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    res = lxb_css_property_state_integer(parser, token,
+                                         &declar->u.orphans->integer);
+    if (res) {
+        if (declar->u.orphans->integer.num < 1) {
+            return lxb_css_parser_failed(parser);
+        }
+
+        declar->u.orphans->type = LXB_CSS_ORPHANS__INTEGER;
+        return lxb_css_parser_success(parser);
+    }
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+            declar->u.orphans->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_widows(lxb_css_parser_t *parser,
+                              const lxb_css_syntax_token_t *token, void *ctx)
+{
+    bool res;
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    res = lxb_css_property_state_integer(parser, token,
+                                         &declar->u.widows->integer);
+    if (res) {
+        if (declar->u.widows->integer.num < 1) {
+            return lxb_css_parser_failed(parser);
+        }
+
+        declar->u.widows->type = LXB_CSS_WIDOWS__INTEGER;
+        return lxb_css_parser_success(parser);
+    }
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+            declar->u.widows->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_box_decoration_break(lxb_css_parser_t *parser,
+                                            const lxb_css_syntax_token_t *token, void *ctx)
+{
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        /* Global. */
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+        /* Local. */
+        case LXB_CSS_BOX_DECORATION_BREAK_SLICE:
+        case LXB_CSS_BOX_DECORATION_BREAK_CLONE:
+            declar->u.box_decoration_break->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}
+
+bool
+lxb_css_property_state_margin_break(lxb_css_parser_t *parser,
+                                    const lxb_css_syntax_token_t *token, void *ctx)
+{
+    lxb_css_value_type_t type;
+    lxb_css_rule_declaration_t *declar = ctx;
+
+    if (token->type != LXB_CSS_SYNTAX_TOKEN_IDENT) {
+        return lxb_css_parser_failed(parser);
+    }
+
+    type = lxb_css_value_by_name(lxb_css_syntax_token_ident(token)->data,
+                                 lxb_css_syntax_token_ident(token)->length);
+    switch (type) {
+        /* Global. */
+        case LXB_CSS_VALUE_INITIAL:
+        case LXB_CSS_VALUE_INHERIT:
+        case LXB_CSS_VALUE_UNSET:
+        case LXB_CSS_VALUE_REVERT:
+        /* Local. */
+        case LXB_CSS_MARGIN_BREAK_AUTO:
+        case LXB_CSS_MARGIN_BREAK_KEEP:
+        case LXB_CSS_MARGIN_BREAK_DISCARD:
+            declar->u.margin_break->type = type;
+            break;
+
+        default:
+            return lxb_css_parser_failed(parser);
+    }
+
+    lxb_css_syntax_parser_consume(parser);
+    return lxb_css_parser_success(parser);
+}

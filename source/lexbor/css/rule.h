@@ -221,6 +221,13 @@ struct lxb_css_rule_declaration {
         lxb_css_property_text_decoration_style_t *text_decoration_style;
         lxb_css_property_text_decoration_color_t *text_decoration_color;
         lxb_css_property_text_decoration_t       *text_decoration;
+        lxb_css_property_break_before_t          *break_before;
+        lxb_css_property_break_after_t           *break_after;
+        lxb_css_property_break_inside_t          *break_inside;
+        lxb_css_property_orphans_t               *orphans;
+        lxb_css_property_widows_t                *widows;
+        lxb_css_property_box_decoration_break_t  *box_decoration_break;
+        lxb_css_property_margin_break_t          *margin_break;
         void                                     *user;
     } u;
 

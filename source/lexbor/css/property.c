@@ -3169,3 +3169,172 @@ lxb_css_property_text_decoration_serialize(const void *style,
 
     return LXB_STATUS_OK;
 }
+
+LXB_API void *
+lxb_css_property_break_before_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_break_before_t));
+}
+
+LXB_API void *
+lxb_css_property_break_before_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_break_before_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx)
+{
+    const lxb_css_property_break_before_t *bb = style;
+
+    return lxb_css_value_serialize(bb->type, cb, ctx);
+}
+
+/* Break-after. */
+
+LXB_API void *
+lxb_css_property_break_after_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_break_after_t));
+}
+
+LXB_API void *
+lxb_css_property_break_after_destroy(lxb_css_memory_t *memory,
+                                     void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_break_after_serialize(const void *style,
+                                       lexbor_serialize_cb_f cb, void *ctx)
+{
+    const lxb_css_property_break_after_t *ba = style;
+
+    return lxb_css_value_serialize(ba->type, cb, ctx);
+}
+
+/* Break-inside. */
+
+LXB_API void *
+lxb_css_property_break_inside_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_break_inside_t));
+}
+
+LXB_API void *
+lxb_css_property_break_inside_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_break_inside_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx)
+{
+    const lxb_css_property_break_inside_t *bi = style;
+
+    return lxb_css_value_serialize(bi->type, cb, ctx);
+}
+
+/* Orphans. */
+
+LXB_API void *
+lxb_css_property_orphans_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_orphans_t));
+}
+
+LXB_API void *
+lxb_css_property_orphans_destroy(lxb_css_memory_t *memory,
+                                 void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_orphans_serialize(const void *style,
+                                   lexbor_serialize_cb_f cb, void *ctx)
+{
+    return lxb_css_value_integer_type_sr(style, cb, ctx);
+}
+
+/* Widows. */
+
+LXB_API void *
+lxb_css_property_widows_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_widows_t));
+}
+
+LXB_API void *
+lxb_css_property_widows_destroy(lxb_css_memory_t *memory,
+                                void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_widows_serialize(const void *style,
+                                  lexbor_serialize_cb_f cb, void *ctx)
+{
+    return lxb_css_value_integer_type_sr(style, cb, ctx);
+}
+
+/* Box-decoration-break. */
+
+LXB_API void *
+lxb_css_property_box_decoration_break_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_box_decoration_break_t));
+}
+
+LXB_API void *
+lxb_css_property_box_decoration_break_destroy(lxb_css_memory_t *memory,
+                                              void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_box_decoration_break_serialize(const void *style,
+                                                lexbor_serialize_cb_f cb, void *ctx)
+{
+    const lxb_css_property_box_decoration_break_t *bdb = style;
+
+    return lxb_css_value_serialize(bdb->type, cb, ctx);
+}
+
+/* Margin-break. */
+
+LXB_API void *
+lxb_css_property_margin_break_create(lxb_css_memory_t *memory)
+{
+    return lexbor_mraw_calloc(memory->mraw,
+                              sizeof(lxb_css_property_margin_break_t));
+}
+
+LXB_API void *
+lxb_css_property_margin_break_destroy(lxb_css_memory_t *memory,
+                                      void *style, bool self_destroy)
+{
+    return lxb_css_property__undef_destroy(memory, style, self_destroy);
+}
+
+LXB_API lxb_status_t
+lxb_css_property_margin_break_serialize(const void *style,
+                                        lexbor_serialize_cb_f cb, void *ctx)
+{
+    const lxb_css_property_margin_break_t *mb = style;
+
+    return lxb_css_value_serialize(mb->type, cb, ctx);
+}
